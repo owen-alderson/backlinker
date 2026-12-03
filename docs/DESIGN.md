@@ -43,3 +43,23 @@ backlinker takes one line of text and adds it to today's Obsidian daily note, wi
 
 **6. Releases are tied to version files and attested.** The CLI and the plugin version separately. A `vX.Y.Z` tag publishes the CLI to PyPI through Trusted Publishing (no stored token). A bare `X.Y.Z` tag releases the plugin, because Obsidian downloads `main.js`, `manifest.json` and `styles.css` from the GitHub release whose tag equals the version in `manifest.json`. Both workflows fail if the tag doesn't match `pyproject.toml` or `manifest.json`. From plugin 1.0.1 on, the release workflow attests the three files with `actions/attest`, so anyone can check with `gh attestation verify` that they were built from this repo.
 
+## Limitations and known gaps
+
+- **The shared spec covers the linker and dates, not everything that is duplicated.** The section insert, the per-line capture rules (task prefixes, bullets, time stamps) and daily-note template rendering also exist in both languages. `insert.test.ts` mirrors `tests/test_notes.py` by hand, and the rest has no cross-language test, so those parts can drift apart without a test failing.
+- **Aliases are read two different ways.** The CLI uses its own small frontmatter reader (the first 16 KB of each note, the list and scalar forms Obsidian writes); the plugin uses Obsidian's metadata cache. The spec feeds aliases in directly, so a YAML form the two read differently isn't caught.
+- **English only.** Due-date phrases are English, and the Python moment formatter only knows English month and day names. A daily-note format with month names in another language won't match.
+- **The plugin does less than the CLI.** It captures only to today's note, has no `--to`, triage, dossiers or `exclude` setting, and its captures can't be taken back with `bl undo` (the "Link mentions" command can be undone with the editor's undo).
+- **A capture is atomic per file, not across files.** If the second of two writes fails, the first stays. It is still recorded, so `bl undo` can take it back.
+- **Conflict detection compares mtime and size.** An edit that keeps the same size and lands within the file system's timestamp resolution would not be detected.
+- **The journal keeps full copies of note text** (before and after, for the last 100 operations) in `journal.jsonl` under the state folder (by default `~/.local/state/backlinker/`), outside the vault. Undo only goes backwards, one step at a time; there is no redo.
+- **`add_to_dossier` checks that a source is given, not that it supports the fact.** Sources are listed per call under `## Sources`, not attached to each line.
+- **No performance numbers.** There is an mtime cache for the index, but no benchmark on a large vault in the repo.
+
+## What I'd do differently, or next
+
+- **Smaller commits.** The v2 rebuild landed as one commit with 246 tests, followed by one more for the plugin, CI and README. Most commits were made with an AI coding agent (the `Co-Authored-By` trailers show it). The golden spec made that output checkable, but a reviewer can't follow the reasoning from the history. Next time I'd commit one module with its tests at a time.
+- **Move the rest of the duplicated logic into `spec/`.** Section insert, capture-line rules and template rendering should be JSON cases that both suites run, like the linker.
+- **Catch Windows encoding bugs before CI does.** Two fixes (`f640045`, `ac82f15`) were text reads without `encoding="utf-8"`, which failed only in the Windows CI jobs. Running pytest under Python's `-X warn_default_encoding` with `EncodingWarning` as an error would catch them on any machine. Tried today, it fails 17 tests, all from `read_text()` calls in the tests themselves; none come from `backlinker/`.
+- **Test the frontmatter reader against Obsidian's parser**, using a fixture set of notes that both read.
+- **Bring the plugin closer to the CLI**: capture to another day, `--to`, and the `exclude` setting.
+- **Tie each researched fact to its source line by line**, instead of one source list per call.
