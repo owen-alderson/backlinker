@@ -201,6 +201,8 @@ cd plugin && npm ci && npm test && npm run build
 - `docs/demo.gif` is recorded from [docs/demo.tape](docs/demo.tape) with [vhs](https://github.com/charmbracelet/vhs), using the fictional vault in `examples/demo-vault`.
 - **Releases.** Push `vX.Y.Z` to publish the CLI to PyPI (Trusted Publishing). Push a bare `X.Y.Z` that matches `manifest.json` to release the plugin.
 
+Design notes, trade-offs and known gaps: [docs/DESIGN.md](docs/DESIGN.md).
+
 This project started as `obsidian-quick-add`, a 2-file script; that version is kept at tag [`v1-cli`](https://github.com/owen-alderson/backlinker/tree/v1-cli).
 
 ## License
