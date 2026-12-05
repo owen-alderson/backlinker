@@ -138,8 +138,8 @@ _PHRASE = re.compile(
     rf"|(?P<ago_n>{_NUM}) (?P<ago_unit>days?|weeks?) ago"
     rf"|(?P<nextweek>next week)"
     rf"|(?:(?P<which>next|this|last) )?(?P<wd>{_WD})"
-    rf"|(?P<mo1>{_MO})\.? (?P<d1>\d{{1,2}})(?:st|nd|rd|th)?"
-    rf"|(?P<d2>\d{{1,2}})(?:st|nd|rd|th)? (?:of )?(?P<mo2>{_MO})"
+    rf"|(?P<mo1>{_MO})\.? (?P<d1>\d{{1,2}})(?:st|nd|rd|th)?(?:,? (?P<y1>20\d{{2}}))?"
+    rf"|(?P<d2>\d{{1,2}})(?:st|nd|rd|th)? (?:of )?(?P<mo2>{_MO})(?:,? (?P<y2>20\d{{2}}))?"
     rf")\b",
     re.IGNORECASE,
 )
@@ -180,6 +180,11 @@ def _resolve(m: re.Match, today: date) -> date | None:
         return today + timedelta(days=ahead)
     month = _MONTHS[(g["mo1"] or g["mo2"]).lower()]
     day = int(g["d1"] or g["d2"])
+    if g["y1"] or g["y2"]:  # an explicit year is taken as written
+        try:
+            return date(int(g["y1"] or g["y2"]), month, day)
+        except ValueError:
+            return None
     for year in (today.year, today.year + 1):
         try:
             d = date(year, month, day)
