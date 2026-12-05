@@ -135,7 +135,7 @@ def test_ignored_names_never_link(demo):
 
 def test_conflict_while_writing_writes_nothing_after_it(demo, monkeypatch):
     c = plan_capture(demo, "x", to=["Jonas"], now=NOW)
-    (demo.root / "People/Jonas Weber.md").write_text("changed meanwhile")
+    (demo.root / "People/Jonas Weber.md").write_text("changed meanwhile", encoding="utf-8")
     from backlinker import safewrite
     with pytest.raises(safewrite.Conflict):
         apply(c, "x")
@@ -153,7 +153,7 @@ def test_plan_link_retro_links_a_note(demo):
 
 
 def test_plan_link_by_path_and_skips_self(demo):
-    (demo.root / "People/Maya Chen.md").write_text("# Maya Chen\nMaya met Jonas.\n")
+    (demo.root / "People/Maya Chen.md").write_text("# Maya Chen\nMaya met Jonas.\n", encoding="utf-8")
     c = plan_link(demo, str(demo.root / "People/Maya Chen.md"))
     assert c.edits[0].after == "# Maya Chen\nMaya met [[Jonas Weber|Jonas]].\n"
 

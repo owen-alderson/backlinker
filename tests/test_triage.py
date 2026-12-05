@@ -87,13 +87,13 @@ def test_line_is_never_lost_when_filing_fails(demo, monkeypatch):
 
 def test_inbox_edited_during_triage_is_left_alone(demo):
     def ask(prompt):
-        (demo.root / "Inbox.md").write_text("# Inbox\n\nrewritten on my phone\n")
+        (demo.root / "Inbox.md").write_text("# Inbox\n\nrewritten on my phone\n", encoding="utf-8")
         return ""
     said = []
     counts = triage(demo, ask=ask, say=said.append, now=NOW)
     assert "no longer in Inbox.md" in "\n".join(said)
     assert read(demo, "Inbox.md") == "# Inbox\n\nrewritten on my phone\n"
-    assert not (demo.root / "Daily/2026-10-06.md").read_text().count("thinks")
+    assert not (demo.root / "Daily/2026-10-06.md").read_text(encoding="utf-8").count("thinks")
 
 
 def test_empty_or_missing_inbox(demo):
@@ -103,7 +103,7 @@ def test_empty_or_missing_inbox(demo):
 
 
 def test_custom_inbox_name_without_extension(demo):
-    (demo.root / "Capture.md").write_text("- hello Maya\n")
+    (demo.root / "Capture.md").write_text("- hello Maya\n", encoding="utf-8")
     demo.settings.inbox = "Capture"
     counts, _ = run(demo, file_all=True)
     assert counts["filed"] == 1 and read(demo, "Capture.md") == ""

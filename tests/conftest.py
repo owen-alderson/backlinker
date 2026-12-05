@@ -35,7 +35,7 @@ def registry(tmp_path):
     """Write Obsidian's vault list: registry({path: {"open": True, "ts": 1}})."""
     def write(entries: dict):
         data = {"vaults": {f"id{i}": {"path": str(p), **meta} for i, (p, meta) in enumerate(entries.items())}}
-        (tmp_path / "obsidian.json").write_text(json.dumps(data))
+        (tmp_path / "obsidian.json").write_text(json.dumps(data), encoding="utf-8")
     return write
 
 

@@ -67,7 +67,7 @@ def test_scan_cache_rereads_only_changed_files(make_vault, monkeypatch):
     monkeypatch.setattr(index, "_head", lambda p, *a: reads.append(p.name) or real(p, *a))
     scan(v)
     assert reads == []  # nothing changed
-    (v.root / "a.md").write_text("---\naliases: [two, three]\n---\n")
+    (v.root / "a.md").write_text("---\naliases: [two, three]\n---\n", encoding="utf-8")
     os.utime(v.root / "a.md", ns=(1, 1))
     assert dict((r, a) for r, a, _ in scan(v))["a.md"] == ["two", "three"]
     assert reads == ["a.md"]
@@ -77,7 +77,7 @@ def test_scan_survives_corrupt_cache(make_vault):
     v = make_vault({"a.md": ""})
     scan(v)
     for f in cache_dir().iterdir():
-        f.write_text("{not json")
+        f.write_text("{not json", encoding="utf-8")
     assert [r for r, _, _ in scan(v)] == ["a.md"]
 
 

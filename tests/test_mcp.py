@@ -43,15 +43,15 @@ def test_capture_dry_run_then_real_then_undo(server, demo):
     assert dry["dry_run"] and "+++ Daily/" in dry["diff"]
     real = call(server, "capture", text="Jonas wants the deck fri", task=True, to=["Harbor"])
     assert real["due"] and "Projects/Harbor Launch.md" in real["files"]
-    assert "[[Jonas Weber|Jonas]]" in (demo.root / "Projects/Harbor Launch.md").read_text()
+    assert "[[Jonas Weber|Jonas]]" in (demo.root / "Projects/Harbor Launch.md").read_text(encoding="utf-8")
     undone = call(server, "undo_last")
     assert undone["undone"].startswith("mcp: Jonas")
-    assert "Jonas" not in (demo.root / "Projects/Harbor Launch.md").read_text()
+    assert "Jonas" not in (demo.root / "Projects/Harbor Launch.md").read_text(encoding="utf-8")
 
 
 def test_capture_into_another_day(server, demo):
     call(server, "capture", text="late note", day="2026-10-06")
-    assert (demo.root / "Daily/2026-10-06.md").read_text().endswith("- late note\n")
+    assert (demo.root / "Daily/2026-10-06.md").read_text(encoding="utf-8").endswith("- late note\n")
 
 
 def test_find_note(server):
