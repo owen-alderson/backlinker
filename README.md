@@ -192,7 +192,7 @@ The vault comes from `--vault NAME_OR_PATH`, then `$BACKLINKER_VAULT`, then `bl 
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
-.venv/bin/pytest                      # ~250 tests, no network, temporary vaults only
+.venv/bin/pytest                      # ~280 tests, no network, temporary vaults only
 cd plugin && npm ci && npm test && npm run build
 ```
 
