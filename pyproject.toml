@@ -39,3 +39,4 @@ include = ["backlinker", "tests", "spec", "README.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = ["error::EncodingWarning"]
