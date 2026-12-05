@@ -23,7 +23,7 @@ def test_capture_is_the_default_command(vault, capsys):
     assert run(["coffee", "with", "Maya"]) == 0
     out = capsys.readouterr().out
     assert "[[Maya Chen|Maya]]" in out and "✓ linked Maya Chen" in out and "undo: bl undo" in out
-    assert re.search(r"- \d\d:\d\d coffee with \[\[Maya Chen\|Maya\]\]\n$", daily(vault).read_text())
+    assert re.search(r"- \d\d:\d\d coffee with \[\[Maya Chen\|Maya\]\]\n$", daily(vault).read_text(encoding="utf-8"))
 
 
 def test_dry_run_prints_diff_and_writes_nothing(vault, capsys):
@@ -43,7 +43,7 @@ def test_json_output(vault, capsys):
 def test_stdin(vault, capsys, monkeypatch):
     monkeypatch.setattr("sys.stdin", io.StringIO("one with Maya\ntwo with Jonas\n"))
     assert run(["-"]) == 0
-    text = daily(vault).read_text()
+    text = daily(vault).read_text(encoding="utf-8")
     assert "one with [[Maya Chen|Maya]]" in text and "two with [[Jonas Weber|Jonas]]" in text
 
 
@@ -54,8 +54,8 @@ def test_empty_stdin(vault, capsys, monkeypatch):
 
 def test_date_and_to_flags(vault, capsys):
     assert run(["--date", "2026-10-06", "--to", "Jonas", "pitch prep"]) == 0
-    assert "- [[Jonas Weber]]: pitch prep\n" in (vault.root / "Daily/2026-10-06.md").read_text()
-    assert "- [[2026-10-06]] pitch prep\n" in (vault.root / "People/Jonas Weber.md").read_text()
+    assert "- [[Jonas Weber]]: pitch prep\n" in (vault.root / "Daily/2026-10-06.md").read_text(encoding="utf-8")
+    assert "- [[2026-10-06]] pitch prep\n" in (vault.root / "People/Jonas Weber.md").read_text(encoding="utf-8")
 
 
 def test_errors_exit_1_with_message(vault, capsys):
@@ -83,7 +83,7 @@ def test_link_command(vault, capsys):
     assert run(["link", "Priya", "-n"]) == 0
     assert "+Runs [[Market Making|market making]]" in capsys.readouterr().out
     assert run(["link", "Priya"]) == 0
-    assert "[[Northwind Capital|Northwind]]" in (vault.root / "People/Priya Raman.md").read_text()
+    assert "[[Northwind Capital|Northwind]]" in (vault.root / "People/Priya Raman.md").read_text(encoding="utf-8")
     assert run(["link", "Priya"]) == 0 and "nothing to change" in capsys.readouterr().out
 
 
@@ -157,7 +157,7 @@ def test_dossier_unknown_person(vault, capsys):
 
 def test_guests_report_then_pick(vault, tmp_path, capsys):
     f = tmp_path / "mixer.txt"
-    f.write_text("- Maya Chen - Lumen\n- Dee Moss\n- Sam\n")
+    f.write_text("- Maya Chen - Lumen\n- Dee Moss\n- Sam\n", encoding="utf-8")
     assert run(["guests", str(f)]) == 0
     out = capsys.readouterr().out
     assert "mixer.txt: 3 guests" in out and "you know (1): Maya Chen" in out and "new to you (1): Dee Moss" in out

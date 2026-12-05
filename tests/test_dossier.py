@@ -158,7 +158,7 @@ def test_bl_link_leaves_the_block_alone(vault):
     before = read(vault, "People/Ann Lee.md")
     head, block = before.split("<!-- backlinker:dossier", 1)
     (vault.root / "People/Ann Lee.md").write_text(head.replace("Met at the fair.", "Met Bo Chen at the fair.")
-                                                   + "<!-- backlinker:dossier" + block)
+                                                   + "<!-- backlinker:dossier" + block, encoding="utf-8")
     apply(plan_link(vault, "Ann Lee"), "link")
     after = read(vault, "People/Ann Lee.md")
     assert "Met [[Bo Chen]] at the fair." in after

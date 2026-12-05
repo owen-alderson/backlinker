@@ -20,6 +20,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev]"
       - run: pytest
+        env:
+          PYTHONWARNDEFAULTENCODING: "1"  # warn on text I/O without an encoding; pytest turns it into an error
 
   plugin:
     runs-on: ubuntu-latest
