@@ -39,4 +39,9 @@ include = ["backlinker", "tests", "spec", "README.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-filterwarnings = ["error::EncodingWarning"]
+filterwarnings = [
+    # only our own code: a dependency missing an encoding must not fail the build
+    "error::EncodingWarning:backlinker",
+    "error::EncodingWarning:test_",
+    "error::EncodingWarning:conftest",
+]

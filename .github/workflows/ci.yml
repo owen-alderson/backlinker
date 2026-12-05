@@ -13,8 +13,6 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ["3.11", "3.13"]
     runs-on: ${{ matrix.os }}
-    env:
-      PYTHONWARNDEFAULTENCODING: "1"  # warn on text I/O without an encoding; pytest turns it into an error
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -22,6 +20,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev]"
       - run: pytest
+        env:
+          PYTHONWARNDEFAULTENCODING: "1"  # warn on text I/O without an encoding; pytest turns it into an error
 
   plugin:
     runs-on: ubuntu-latest
