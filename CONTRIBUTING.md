@@ -16,7 +16,7 @@ A wrong link or a missed link is the most useful report: please include the note
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
-.venv/bin/pytest
+PYTHONWARNDEFAULTENCODING=1 .venv/bin/pytest   # the variable makes a missing encoding fail, as in CI
 cd plugin && npm ci && npm test && npm run build
 ```
 
