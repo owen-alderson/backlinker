@@ -37,20 +37,20 @@ def test_parse_text_lines():
 def test_read_csv_with_first_and_last_columns(tmp_path):
     f = tmp_path / "luma.csv"
     f.write_text("﻿First Name,Last Name,Email,Company,Job Title\nJane,Doe,jane@acme.example,Acme,CEO\n,,,,\n"
-                 "Omar,Haddad,,,\n")
+                 "Omar,Haddad,,,\n", encoding="utf-8")
     assert read_guest_list(f) == [
         Guest("Jane Doe", facts={"Title": "CEO", "Company": "Acme", "Email": "jane@acme.example"}),
         Guest("Omar Haddad")]
 
 
 def test_read_csv_name_column_tsv_and_text(tmp_path):
-    (tmp_path / "a.csv").write_text("Name,Organization\n\"Doe, Jane\",Acme\n")
+    (tmp_path / "a.csv").write_text("Name,Organization\n\"Doe, Jane\",Acme\n", encoding="utf-8")
     assert read_guest_list(tmp_path / "a.csv") == [Guest("Doe, Jane", facts={"Company": "Acme"})]
-    (tmp_path / "b.tsv").write_text("Full Name\tRole\nLi Wei\tPartner\n")
+    (tmp_path / "b.tsv").write_text("Full Name\tRole\nLi Wei\tPartner\n", encoding="utf-8")
     assert read_guest_list(tmp_path / "b.tsv") == [Guest("Li Wei", facts={"Title": "Partner"})]
-    (tmp_path / "c.md").write_text("# Guests\n\n- Jane Doe — CEO\n- Li Wei\n")
+    (tmp_path / "c.md").write_text("# Guests\n\n- Jane Doe — CEO\n- Li Wei\n", encoding="utf-8")
     assert [g.name for g in read_guest_list(tmp_path / "c.md")] == ["Jane Doe", "Li Wei"]
-    (tmp_path / "d.csv").write_text("Email,Company\nx@y.example,Acme\n")
+    (tmp_path / "d.csv").write_text("Email,Company\nx@y.example,Acme\n", encoding="utf-8")
     with pytest.raises(ValueError, match="no name column"):
         read_guest_list(tmp_path / "d.csv")
 
@@ -125,6 +125,6 @@ def test_no_picks_writes_nothing(vault):
 
 def test_a_list_kept_in_the_vault_is_not_a_mention(vault):
     f = vault.root / "Events/guests.md"
-    f.write_text("- Ann Lee\n- Li Wei\n")
+    f.write_text("- Ann Lee\n- Li Wei\n", encoding="utf-8")
     cap, _ = plan_guests(vault, read_guest_list(f), ["Li Wei"], source=f, today=TODAY)
     assert "backlinker:dossier" not in next(e.after for e in cap.edits if e.path.name == "Li Wei.md")

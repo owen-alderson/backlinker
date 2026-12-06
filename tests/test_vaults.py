@@ -18,7 +18,7 @@ def test_discover_orders_open_vault_first_then_recent(tmp_path, registry):
 
 def test_discover_tolerates_missing_or_broken_registry(tmp_path):
     assert discover_vaults() == []
-    (tmp_path / "obsidian.json").write_text("{oops")
+    (tmp_path / "obsidian.json").write_text("{oops", encoding="utf-8")
     assert discover_vaults() == []
 
 
@@ -40,7 +40,7 @@ def test_config_round_trip_with_quotes_and_unicode(tmp_path):
 
 def test_bad_toml_is_a_clear_error():
     config_path().parent.mkdir(parents=True)
-    config_path().write_text("default = [")
+    config_path().write_text("default = [", encoding="utf-8")
     with pytest.raises(VaultError, match="not valid TOML"):
         load_config()
 
@@ -90,7 +90,7 @@ def test_v1_config_is_used_when_nothing_else(tmp_path):
     old = tmp_path / "home/.config/obsidian-quick-add/config.json"
     old.parent.mkdir(parents=True)
     (tmp_path / "oldvault").mkdir()
-    old.write_text(json.dumps({"vault": str(tmp_path / "oldvault")}))
+    old.write_text(json.dumps({"vault": str(tmp_path / "oldvault")}), encoding="utf-8")
     assert resolve_vault().root == tmp_path / "oldvault"
 
 
@@ -102,9 +102,9 @@ def test_daily_settings_default_core_and_periodic(make_vault):
     assert (dn.folder, dn.format, dn.template) == ("Journal", "YYYY/MM/DD", "T/D")
     (v.root / ".obsidian/plugins/periodic-notes").mkdir(parents=True)
     (v.root / ".obsidian/plugins/periodic-notes/data.json").write_text(
-        json.dumps({"daily": {"enabled": True, "folder": "Periodic", "format": "DD-MM-YYYY"}}))
+        json.dumps({"daily": {"enabled": True, "folder": "Periodic", "format": "DD-MM-YYYY"}}), encoding="utf-8")
     assert v.daily_notes().folder == "Journal"  # plugin installed but not enabled
-    (v.root / ".obsidian/community-plugins.json").write_text('["periodic-notes"]')
+    (v.root / ".obsidian/community-plugins.json").write_text('["periodic-notes"]', encoding="utf-8")
     assert (v.daily_notes().folder, v.daily_notes().format) == ("Periodic", "DD-MM-YYYY")
 
 
