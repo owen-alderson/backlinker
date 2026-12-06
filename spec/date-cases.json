@@ -121,6 +121,26 @@
    "text": "Fri: send invoice",
    "date": "2026-10-09",
    "rest": "send invoice"
+  },
+  {
+   "text": "file taxes by apr 15 2028",
+   "date": "2028-04-15",
+   "rest": "file taxes"
+  },
+  {
+   "text": "conference oct 9, 2028",
+   "date": "2028-10-09",
+   "rest": "conference"
+  },
+  {
+   "text": "renewal due 9 oct 2028",
+   "date": "2028-10-09",
+   "rest": "renewal"
+  },
+  {
+   "text": "order dec 5 1500 units",
+   "date": "2026-12-05",
+   "rest": "order 1500 units"
   }
  ],
  "when": [
@@ -182,6 +202,14 @@
   },
   {
    "text": "2026-02-30",
+   "date": null
+  },
+  {
+   "text": "oct 9, 2028",
+   "date": "2028-10-09"
+  },
+  {
+   "text": "feb 29 2027",
    "date": null
   }
  ]

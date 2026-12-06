@@ -21,8 +21,8 @@ const PHRASE_SRC = String.raw`\b(?:` +
   String.raw`|(?<ago_n>${NUM}) (?<ago_unit>days?|weeks?) ago` +
   String.raw`|(?<nextweek>next week)` +
   String.raw`|(?:(?<which>next|this|last) )?(?<wd>${WD})` +
-  String.raw`|(?<mo1>${MO})\.? (?<d1>\d{1,2})(?:st|nd|rd|th)?` +
-  String.raw`|(?<d2>\d{1,2})(?:st|nd|rd|th)? (?:of )?(?<mo2>${MO})` +
+  String.raw`|(?<mo1>${MO})\.? (?<d1>\d{1,2})(?:st|nd|rd|th)?(?:,? (?<y1>20\d{2}))?` +
+  String.raw`|(?<d2>\d{1,2})(?:st|nd|rd|th)? (?:of )?(?<mo2>${MO})(?:,? (?<y2>20\d{2}))?` +
   String.raw`)\b`;
 const CONNECTOR = /\b(?:on|by|due|before|until|for)\s+$/i;
 
@@ -52,6 +52,8 @@ function resolve(g: Record<string, string | undefined>, today: string): string |
     return addDays(today, mod(target - wd - 1, 7) + 1);
   }
   const month = MONTHS[(g.mo1 ?? g.mo2)!.toLowerCase()], day = Number(g.d1 ?? g.d2);
+  const given = g.y1 ?? g.y2;
+  if (given) return validDate(Number(given), month, day);  // an explicit year is taken as written
   const year = Number(today.slice(0, 4));
   for (const y of [year, year + 1]) {
     const d = validDate(y, month, day);

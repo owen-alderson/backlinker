@@ -72,6 +72,7 @@ When two notes share a file name, the link uses the path (`[[Projects/Harbor]]`)
 | `next week` | Mon 12 Oct |
 | `in 3 days`, `in two weeks` | 10 Oct, 21 Oct |
 | `oct 9`, `9th of october`, `2026-10-09` | 9 Oct (the next one, so `sep 30` means next year) |
+| `oct 9 2027`, `9 oct, 2027` | 9 Oct 2027 (a year after the date is used as written) |
 
 Numeric dates like `10/9` are deliberately not read, because they could be 9 October or 10 September. Short day names (`sat`, `sun`, `wed`) only count after `on`/`by`/`due`/`next` or at the end of the line, so "I sat with Paul" isn't a task due Saturday.
 
