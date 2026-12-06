@@ -30,6 +30,8 @@ bl = "backlinker.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/owen-alderson/backlinker"
+Source = "https://github.com/owen-alderson/backlinker"
+Issues = "https://github.com/owen-alderson/backlinker/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["backlinker"]

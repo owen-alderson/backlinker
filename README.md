@@ -11,7 +11,7 @@ Daily/2026-10-07.md
 
 Because the line links those notes, it shows up in each note's **backlinks**: open Maya's note next month and the coffee is there. You never have to open Obsidian, find the right note or type a bracket.
 
-![demo](docs/demo.gif)
+![demo](https://raw.githubusercontent.com/owen-alderson/backlinker/main/docs/demo.gif)
 
 - **Works with your vault as it is.** It reads Obsidian's own vault list and your Daily notes settings (folder, date format, template), so there's nothing to configure.
 - **Links you can trust.** It only links whole words, never guesses between two notes with the same name, and tells you when it skipped one.
@@ -149,7 +149,7 @@ The same linker runs inside Obsidian, on desktop and **mobile**:
 - **Capture to daily note** (command, ribbon icon): type a line, see the links as you type, and press Enter.
 - **Link mentions in selection or note**: retro-links an existing note. Ctrl/Cmd+Z undoes it.
 
-Plenty of plugins already link note titles as you type. This one is for capture with the exact rules of the CLI: the same golden test cases ([spec/linker-cases.json](spec/linker-cases.json)) run against both, so a line links the same whether you type it in a terminal, on your phone or through Claude.
+Plenty of plugins already link note titles as you type. This one is for capture with the exact rules of the CLI: the same golden test cases ([spec/linker-cases.json](https://github.com/owen-alderson/backlinker/blob/main/spec/linker-cases.json)) run against both, so a line links the same whether you type it in a terminal, on your phone or through Claude.
 
 Install it from Obsidian's community store: *Settings → Community plugins → Browse*, search for **Backlinker** ([store page](https://community.obsidian.md/plugins/backlinker)).
 
@@ -196,12 +196,12 @@ PYTHONWARNDEFAULTENCODING=1 .venv/bin/pytest   # ~280 tests, no network, tempora
 cd plugin && npm ci && npm test && npm run build
 ```
 
-- `backlinker/linker.py` and `plugin/src/linker.ts` both run [spec/linker-cases.json](spec/linker-cases.json). The date parsers share [spec/date-cases.json](spec/date-cases.json).
+- `backlinker/linker.py` and `plugin/src/linker.ts` both run [spec/linker-cases.json](https://github.com/owen-alderson/backlinker/blob/main/spec/linker-cases.json). The date parsers share [spec/date-cases.json](https://github.com/owen-alderson/backlinker/blob/main/spec/date-cases.json).
 - `spec/moment-cases.json` comes from moment.js itself (`npm run moment-cases`), so the Python daily-note formatter is checked against what Obsidian really uses.
-- `docs/demo.gif` is recorded from [docs/demo.tape](docs/demo.tape) with [vhs](https://github.com/charmbracelet/vhs), using the fictional vault in `examples/demo-vault`.
+- `docs/demo.gif` is recorded from [docs/demo.tape](https://github.com/owen-alderson/backlinker/blob/main/docs/demo.tape) with [vhs](https://github.com/charmbracelet/vhs), using the fictional vault in `examples/demo-vault`.
 - **Releases.** Push `vX.Y.Z` to publish the CLI to PyPI (Trusted Publishing). Push a bare `X.Y.Z` that matches `manifest.json` to release the plugin.
 
-Design notes, trade-offs and known gaps: [docs/DESIGN.md](docs/DESIGN.md).
+Design notes, trade-offs and known gaps: [docs/DESIGN.md](https://github.com/owen-alderson/backlinker/blob/main/docs/DESIGN.md).
 
 This project started as `obsidian-quick-add`, a 2-file script; that version is kept at tag [`v1-cli`](https://github.com/owen-alderson/backlinker/tree/v1-cli).
 
