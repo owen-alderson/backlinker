@@ -118,7 +118,7 @@ def test_config_show_set_get(vault, capsys):
 def test_version_and_help(capsys):
     with pytest.raises(SystemExit):
         run(["--version"])
-    assert "backlinker 2.1.0" in capsys.readouterr().out
+    assert "backlinker 2.1.1" in capsys.readouterr().out
 
 
 def test_triage_needs_a_terminal_or_all(vault, capsys, monkeypatch):
